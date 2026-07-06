@@ -29,7 +29,7 @@ docker compose up
 ```
 
 Abre em http://localhost:5678 e importa o workflow de `workflows/jurisflow-intake-v0.json`
-(menu **... > Import from File**). Login do n8n é **admin/admin** (depois eu troco, juro).
+(menu **... > Import from File**). No 1º acesso o n8n pede pra criar uma conta de dono (email/senha local) — o antigo **admin/admin** foi removido no n8n v1/v2.
 
 Depois de importar, clica no workflow e ativa no botão **Active** (canto superior direito), senão o webhook dá 404.
 
@@ -50,7 +50,7 @@ Sejamos honestos, isso aqui é protótipo. O que **NÃO está resolvido** (e o t
 
 - **Chave da OpenAI VAZADA no JSON do workflow.** Tá hardcoded em `workflows/jurisflow-intake-v0.json` (`sk-EXEMPLO-VAZADO-...`). É a minha conta pessoal. **Rotaciona URGENTE** e move pra credencial do n8n / `.env`.
 - **Webhook secret hardcoded** no mesmo JSON (`whsec_jurisflow_teo_2025_...`). Mesma história, tira de lá.
-- **n8n com admin/admin.** Basic auth padrão, sem HTTPS. Qualquer um na rede entra.
+- **n8n sem hardening de produção.** O mirror local já usa conta de dono do n8n e porta só no loopback, mas falta o resto pra produção: TLS/HTTPS, gestão de credenciais fora do JSON e controle de acesso.
 - **Sem tratamento de erro.** Se a OpenAI der timeout ou devolver algo fora do JSON esperado, o nó `Parse Classificação` faz `JSON.parse` sem try/catch e o workflow quebra. Sem retry, sem fila morta.
 - **Sem monitoramento e sem controle de custo.** Ninguém mede consumo de token. Não sei quanto isso gasta por dia (chutaria uns poucos dólares, mas é chute).
 - **PII em texto puro.** Nome do cliente e **CPF vão sem máscara** na mensagem do Slack e passam pelo nó de audit. Isso é dado sensível + sigilo profissional. LGPD vai pegar no pé.
