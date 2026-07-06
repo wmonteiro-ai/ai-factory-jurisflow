@@ -1,0 +1,35 @@
+# n8n
+.n8n/
+n8n_data/
+
+# Env
+.env
+.env.local
+*.env.backup
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python (scripts de validação/teste)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Backups locais do Téo
+*.bkp
+backup_*/
