@@ -33,3 +33,9 @@ venv/
 # Backups locais do Téo
 *.bkp
 backup_*/
+
+# Playwright (screenshots/snapshots/artefatos de teste manual no navegador)
+.playwright-mcp/
+test-results/
+playwright-report/
+playwright/.cache/
